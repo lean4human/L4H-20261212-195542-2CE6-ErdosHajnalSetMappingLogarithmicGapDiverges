@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-195542-2CE6-ErdosHajnalSetMappingLogarithmicGapDiverges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, fix an $n$-element set $X$. A set mapping assigns to every proper subset $A\\subsetneq X$ a point $f(A)\\in X\\setminus A$. Let $H(n)$ be the least nonnegative integer $h$ for which there is a single such map $f$ satisfying\n\n$$\\{f(A):A\\subseteq Y,\\ A\\subsetneq X\\}=X$$\n\nfor every $Y\\subseteq X$ with $|Y|\\ge h$. Erdős and Hajnal conjectured that\n\n$$\\lim_{n\\to\\infty}\\bigl(H(n)-\\log_2 n\\bigr)=+\\infty$$\n\nDoes this limit hold?",
+          "title": "The Erdős–Hajnal conjecture on the logarithmic gap for set mappings",
+          "value": "The target fixes the least threshold for a single outside-input map whose images cover the ground set on every sufficiently large subset. It gives a precise proposition for verifying the conjecture or its negation."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，取一个含 $n$ 个元素的集合 $X$。集合映射 $f$ 给每个真子集 $A\\subsetneq X$ 指定一个点 $f(A)\\in X\\setminus A$。令 $H(n)$ 为满足下述条件的最小非负整数 $h$。存在同一个这样的映射 $f$，使每个满足 $|Y|\\ge h$ 的 $Y\\subseteq X$ 都有\n\n$$\\{f(A):A\\subseteq Y,\\ A\\subsetneq X\\}=X$$\n\nErdős 和 Hajnal 猜想\n\n$$\\lim_{n\\to\\infty}\\bigl(H(n)-\\log_2 n\\bigr)=+\\infty$$\n\n这个极限断言是否成立？",
+          "title": "Erdős–Hajnal 集合映射阈值与二进制对数之差的猜想",
+          "value": "形式化明确了由同一个集合映射达到的最小阈值。映射把每个真子集送到自身以外，并要求每个足够大的子集都能生成底集的全部像。这个闭合命题可用于验证猜想或其否定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Hajnal"
+        ],
+        "locator": "On a combinatorial problem (1968), printed p. 345, threshold definition, and p. 346, first sentence. The English summary is on p. 348. / 《一个组合问题》（1968 年），第 345 页阈值定义、第 346 页首句及第 348 页英文摘要。",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and András Hajnal posed the conjecture and proved logarithmic bounds. Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer disproved the conjecture and formalized the disproof for both conventions. Ying Chen independently formalized a disproof of the unrestricted version. / Paul Erdős 和 András Hajnal 提出猜想并证明对数尺度的界。Will Howe、Grant Huffman、Jensen Kohlmeyer 与 Liam Kruer 否证猜想，并形式化了两种约定下的否证。Ying Chen 独立形式化了不限制映射值的版本的否证。",
+        "revision": "94b1345c96179935a5e8b27a45e5c12d9fa1e0bd",
+        "sha256": "e8448e8cd91f738470ae9c2159397310fdab1ea03e6d385e78756323314d0409"
+      },
+      "state": "preparing",
+      "target_digest": "fadb2d7d1c1a0208e4b9aa982ad3a73d5a07b7a0e4bc1f10249577bd9ec29ec8"
+    }
+  }
 }
