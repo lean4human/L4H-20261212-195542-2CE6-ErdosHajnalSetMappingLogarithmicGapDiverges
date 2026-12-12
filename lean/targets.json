@@ -32,8 +32,8 @@
         "locator": "On a combinatorial problem (1968), printed p. 345, threshold definition, and p. 346, first sentence. The English summary is on p. 348. / 《一个组合问题》（1968 年），第 345 页阈值定义、第 346 页首句及第 348 页英文摘要。",
         "path": "README.md",
         "prior_credit": "Paul Erdős and András Hajnal posed the conjecture and proved logarithmic bounds. Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer disproved the conjecture and formalized the disproof for both conventions. Ying Chen independently formalized a disproof of the unrestricted version. / Paul Erdős 和 András Hajnal 提出猜想并证明对数尺度的界。Will Howe、Grant Huffman、Jensen Kohlmeyer 与 Liam Kruer 否证猜想，并形式化了两种约定下的否证。Ying Chen 独立形式化了不限制映射值的版本的否证。",
-        "revision": "94b1345c96179935a5e8b27a45e5c12d9fa1e0bd",
-        "sha256": "e8448e8cd91f738470ae9c2159397310fdab1ea03e6d385e78756323314d0409"
+        "revision": "8edaaf2ae4035bd5d0206e2ba3870af61dbd53d4",
+        "sha256": "62c17e65f6f3e433cac44a028c9a6fc9a1b9b5d52e3e949686e318d1e8bf2d1d"
       },
       "state": "preparing",
       "target_digest": "fadb2d7d1c1a0208e4b9aa982ad3a73d5a07b7a0e4bc1f10249577bd9ec29ec8"
