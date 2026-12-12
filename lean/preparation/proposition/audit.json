@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 1 has one point and admits the empty input. The value assigned at size zero is a convention on a finite initial segment.",
+      "clause": "ground-set",
+      "conclusion": "A bijection from any n-element ground set to Fin n transports both the outside-input condition and coverage in both directions.",
+      "definitions": "Fin n has exactly n points, and its finsets represent all subsets of those points.",
+      "dependencies": "The representation uses finset membership, the universal finset, cardinality, and bijection transport.",
+      "hypotheses": "The positive-size branch is used for each finite nonempty ground set in the source statement.",
+      "nonvacuity": "For each positive n the codomain has a point, so a map defined on proper inputs can be extended to a function on all finsets.",
+      "quantifiers": "The limit ranges over natural sizes, which are eventually positive. For each positive size, the covering definition uses a ground set of exactly that size.",
+      "scope_and_credit": "Printed page 345 fixes a finite ground-set size n for the threshold, and page 348 starts the English summary with an n-element set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty finset is a valid input for positive n. The full ground set has empty complement, and the guards make its arbitrary totalized function value irrelevant.",
+      "clause": "outside-values",
+      "conclusion": "The restriction of the total Lean function to proper finsets is a set mapping in the sense of the original paper.",
+      "definitions": "A finset on Fin n is a proper subset of the ground set exactly when it differs from Finset.univ. Its function value lies in the ground set by type and outside its input by the membership test.",
+      "dependencies": "The equivalence uses the universal finset and the interpretation of nonmembership as belonging to the complement within Fin n.",
+      "hypotheses": "The domain guard requires properness relative to the ground set. The coverage guard imposes that same requirement on every witness.",
+      "nonvacuity": "Every proper subset of a finite nonempty ground set has a complement point available as its value.",
+      "quantifiers": "The same function satisfies the outside-value condition for every proper input.",
+      "scope_and_credit": "The 1968 paper specifies values in the complement on pages 345 and 348. Gyárfás's Section 3.2 explicitly restates the proper-input convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Y may be the full ground set. When Y itself is proper, A may equal Y, and such a witness produces a color outside Y.",
+      "clause": "simultaneous-coverage",
+      "conclusion": "The conjunction asserts both outside-input validity and the source's universal covering condition for the same function.",
+      "definitions": "The image of the proper finsets contained in Y is all of Fin n exactly when each c has a witness A with value c.",
+      "dependencies": "The codomain bounds one inclusion of the image equality, and the existential witnesses give the reverse inclusion. Witnesses for a set also work in each larger set.",
+      "hypotheses": "The inequality h ≤ Y.card uses the inclusive threshold. The witness is contained in Y and proper in the ambient ground set.",
+      "nonvacuity": "At h = n the condition still checks the full ground set. A cyclic permutation on singleton inputs covers every point for n at least two, and the empty input covers the singleton ground set.",
+      "quantifiers": "For a fixed n and candidate h, the function is chosen once. For every Y of size at least h and every point c, a witness A can then be chosen.",
+      "scope_and_credit": "Printed pages 345 and 348 give the covering quantifiers. In the later manuscript's Lemma 2.1, apply an unrestricted h-covering function to Y with the desired point c removed when Y has size at least h plus one. The witness then avoids c, so it is proper and already has a permitted value. One global replacement of all invalid proper-input values preserves every such witness and gives original-convention coverage at h plus one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one, mapping the empty set to the sole point covers both choices of Y, so the minimum is zero. The explicit zero branch supplies a value for the empty ground-set size.",
+      "clause": "least-threshold",
+      "conclusion": "The definition picks the smallest admissible threshold for each positive size.",
+      "definitions": "A nonempty set of natural numbers has an attained least element, so its natural infimum is the minimum in the frozen prose.",
+      "dependencies": "This identification uses well-ordering of the naturals and the existence of a complement point on each proper input.",
+      "hypotheses": "For each size at least two, assign each singleton its successor in a cyclic ordering and choose a complement point on each other proper input. This exhibits n itself as an admissible threshold.",
+      "nonvacuity": "The size n is admissible with actual witnesses on the full ground set. Hence vacuous thresholds above n cannot determine the minimum.",
+      "quantifiers": "For each positive n the infimum ranges over all natural h for which an admissible map exists.",
+      "scope_and_credit": "The source defines the least threshold on printed page 345 and repeats the definition on page 348. Its sharp finite value is a separate question from divergence of the gap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extension at size zero has no effect on either convergence or its negation. A finite list of tested gaps would leave both possibilities open.",
+      "clause": "positive-infinite-limit",
+      "conclusion": "The proposition asks for positive infinite divergence. The later eventual bound of 1318 produces a contradiction by taking B equal to 1319. The dyadic bound from Theorem 1.2 and the one-step repair also suffice, because sizes of the form 2 to a sufficiently large multiple of 100 exceed every cutoff and have original gap at most 1218.",
+      "definitions": "The natural threshold is coerced to the reals before subtraction, and Real.logb 2 expresses the source's quotient of log n by log 2.",
+      "dependencies": "The positive-infinity reading uses the natural and real atTop filters and the real base-two logarithm. The pinned formal declaration states the negation by using the same threshold, logarithm, and filters.",
+      "hypotheses": "The input filter is atTop on the naturals, so the tail lies among positive sizes. The output filter is atTop on the reals.",
+      "nonvacuity": "The finitely attained threshold gives a real gap at every positive size. The Howe and coauthors bound controls this same gap along an unbounded tail.",
+      "quantifiers": "For every real bound B there must be a natural cutoff after which the gap exceeds B for every size.",
+      "scope_and_credit": "The page 348 summary also reports the separate strict bound H(n) > log₂ n + 1 as unproved there. Gyárfás's 2013 Section 3.2, Problem 7, states the strict dyadic bound H(2^k) > k + 1 and cites Erdős's 1999 article. Bloom's catalog reports Alon's weaker H(2^k) ≥ k + 1. For k at least two, the empty set and the 2^k singletons must contain a pair with the same color. Their union lies in some k-set, whose 2^k input subsets then cannot supply 2^k distinct values. This proves the weaker bound under both conventions. The strict dyadic bound requires a failure of coverage at size k + 1. The catalog's additional image-deficit results concern size k, and the constant upper bound for the original threshold leaves the strict lower bounds undecided.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "11ccf26b2ad9d4d0975ba7159435108adb657c58cf33b021b63eff1f2bb5f370",
+  "repository": "lean4human/L4H-20261212-195542-2CE6-ErdosHajnalSetMappingLogarithmicGapDiverges",
+  "reviewer_operation": "site-review-vwIzkP6j820hFsuDodFbSYg_diYtvS15N7GvYn6oqd0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 1968 paper defines the original threshold on printed page 345, proposes the divergence in the first sentence of page 346, and restates it on page 348. The two frozen languages preserve the same map, threshold, and limit. The outside-value requirement forces the mapping inputs to be proper because the complement of the full ground set is empty. The 2026 manuscript by Howe, Huffman, Kohlmeyer, and Kruer gives the bound H(n) ≤ log₂ n + 1318 for all sufficiently large n in Theorem 1.1. Lemma 2.1 transfers unrestricted coverage to the original convention with one extra point in the threshold. The same revision of the admin record gives that manuscript the written-proof role and gives the pinned declaration StatementAudit.proper_original_problem the prior-solution role. The declaration negates the frozen limit with the same pointwise outside-input predicate and least-threshold expression. The 1968 conjecture remains the source of the target's historical classification.",
+  "source_digest": "62c17e65f6f3e433cac44a028c9a6fc9a1b9b5d52e3e949686e318d1e8bf2d1d",
+  "target_id": "proposition"
+}

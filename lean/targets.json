@@ -24,6 +24,30 @@
           "value": "形式化明确了由同一个集合映射达到的最小阈值。映射把每个真子集送到自身以外，并要求每个足够大的子集都能生成底集的全部像。这个闭合命题可用于验证猜想或其否定。"
         }
       },
+      "review": {
+        "boundary_cases": "An input may equal the covering set if that set is proper in the ground set. The covering set may be the whole ground set, and all its witnesses are proper in the ground set. The singleton admits threshold zero, and the value assigned to the empty ground-set size has no effect on the limit.",
+        "correspondence": {
+          "conclusion": "The real gap between the threshold and the base-two logarithm eventually exceeds every real bound as the natural size grows.",
+          "correspondence": "Transport along a bijection preserves containment, properness, cardinality, and the covering property. The universal color quantifier gives image equality because the codomain already lies in the ground set.",
+          "definitions": "Finite subsets of the n points are represented by finsets on Fin n. The natural infimum is taken over the sizes for which one outside-input map provides the required coverage.",
+          "hypotheses": "The ground set has positive finite cardinality. Each proper input maps to an element it excludes, and each subset meeting the size threshold must yield every ground-set element as a value.",
+          "reviewer": "site-review-vwIzkP6j820hFsuDodFbSYg_diYtvS15N7GvYn6oqd0",
+          "scope": "The frozen target is the divergence conjecture from page 346. The strict excess of one on page 348 and the dyadic lower bound in Gyárfás's Problem 7 are separate assertions. The finite independence parameter on page 345, the related infinite free-set question, and the task of determining the threshold are separate mathematical objectives. The later original-convention disproof is attributed to Howe, Huffman, Kohlmeyer, and Kruer.",
+          "source_statement": "Printed page 345 of Erdős and Hajnal's 1968 paper defines the outside-input mapping and its covering threshold. The opening sentence of page 346 proposes the divergence, and the English summary on page 348 repeats it."
+        },
+        "dependencies": "The correspondence uses the finsets, natural-number infimum, real logarithm, and filters supplied by Mathlib. The disproof citation uses Theorem 1.1 and Lemma 2.1 of the fixed Howe, Huffman, Kohlmeyer, and Kruer manuscript.",
+        "domains": "The size and candidate thresholds are natural numbers, the ground-set points are in Fin n, and the threshold is cast to the reals before taking the difference.",
+        "evidence": {
+          "audit_sha256": "41cac9e3797bb208282b270dddd2097bb7da27031e0d7691ef1f3f05df69ea34",
+          "owner_pull_request": 1,
+          "proposal_sha256": "11ccf26b2ad9d4d0975ba7159435108adb657c58cf33b021b63eff1f2bb5f370"
+        },
+        "nonvacuity": "The sole point is the image of the empty subset when the ground set has one element. For every larger size, a cyclic permutation on singleton inputs and outside values on the remaining proper inputs make the whole ground set cover all points, so the threshold set contains the ground-set size.",
+        "preparer": "site-publication-8edaaf2ae4035bd5d0206e2ba3870af61dbd53d4",
+        "reviewer": "site-review-vwIzkP6j820hFsuDodFbSYg_diYtvS15N7GvYn6oqd0",
+        "source_sha256": "62c17e65f6f3e433cac44a028c9a6fc9a1b9b5d52e3e949686e318d1e8bf2d1d",
+        "target_digest": "fadb2d7d1c1a0208e4b9aa982ad3a73d5a07b7a0e4bc1f10249577bd9ec29ec8"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "8edaaf2ae4035bd5d0206e2ba3870af61dbd53d4",
         "sha256": "62c17e65f6f3e433cac44a028c9a6fc9a1b9b5d52e3e949686e318d1e8bf2d1d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fadb2d7d1c1a0208e4b9aa982ad3a73d5a07b7a0e4bc1f10249577bd9ec29ec8"
     }
   }

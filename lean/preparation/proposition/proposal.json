@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, fix an $n$-element set $X$.",
+      "id": "ground-set",
+      "lean_fragment": "Finset (Fin n) → Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set mapping assigns to every proper subset $A\\subsetneq X$ a point $f(A)\\in X\\setminus A$.",
+      "id": "outside-values",
+      "lean_fragment": "(∀ A : Finset (Fin n), A ≠ Finset.univ → f A ∉ A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a single such map $f$ satisfying\n\n$$\\{f(A):A\\subseteq Y,\\ A\\subsetneq X\\}=X$$\n\nfor every $Y\\subseteq X$ with $|Y|\\ge h$.",
+      "id": "simultaneous-coverage",
+      "lean_fragment": "  ∃ f : Finset (Fin n) → Fin n,\n    (∀ A : Finset (Fin n), A ≠ Finset.univ → f A ∉ A) ∧\n      ∀ Y : Finset (Fin n), h ≤ Y.card → ∀ c : Fin n,\n        ∃ A : Finset (Fin n), A ⊆ Y ∧ A ≠ Finset.univ ∧ f A = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H(n)$ be the least nonnegative integer $h$",
+      "id": "least-threshold",
+      "lean_fragment": "let properThreshold : ℕ → ℕ := fun n =>\n  if 0 < n then sInf {h : ℕ | properCovers n h} else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\bigl(H(n)-\\log_2 n\\bigr)=+\\infty$$\n\nDoes this limit hold?",
+      "id": "positive-infinite-limit",
+      "lean_fragment": "Filter.Tendsto\n  (fun n : ℕ => (properThreshold n : ℝ) - Real.logb 2 (n : ℝ))\n  Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8edaaf2ae4035bd5d0206e2ba3870af61dbd53d4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the original divergence conjecture as a closed proposition. It defines the minimum size that guarantees coverage by one outside-input mapping and expresses divergence to positive infinity for the real-valued gap.",
+      "credit": "Paul Erdős and András Hajnal posed the conjecture and proved the original bounds. Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer proved a constant upper bound on the gap and formalized the disproof under both mapping conventions. Ying Chen independently formalized the disproof for unrestricted subset colorings using their method.",
+      "motivation": "Counting subsets gives a logarithmic lower bound for the size needed to see every value. Erdős and Hajnal asked whether the extra size beyond that bound must grow without limit when every subset is mapped to an element outside itself.",
+      "statement": "For each positive integer $n$, fix an $n$-element set $X$. A set mapping assigns to every proper subset $A\\subsetneq X$ a point $f(A)\\in X\\setminus A$. Let $H(n)$ be the least nonnegative integer $h$ for which there is a single such map $f$ satisfying\n\n$$\\{f(A):A\\subseteq Y,\\ A\\subsetneq X\\}=X$$\n\nfor every $Y\\subseteq X$ with $|Y|\\ge h$. Erdős and Hajnal conjectured that\n\n$$\\lim_{n\\to\\infty}\\bigl(H(n)-\\log_2 n\\bigr)=+\\infty$$\n\nDoes this limit hold?",
+      "title": "The Erdős–Hajnal conjecture on the logarithmic gap for set mappings"
+    },
+    "zh": {
+      "contribution": "Lean 目标把原始发散猜想写成一个闭合命题。它定义了由同一个外值映射保证覆盖的最小大小，并用趋于正无穷表述实数差值的发散。",
+      "credit": "Paul Erdős 与 András Hajnal 提出猜想并证明了原始上下界。Will Howe、Grant Huffman、Jensen Kohlmeyer 与 Liam Kruer 给出差值的常数上界，并形式化了两种映射约定下的否证。Ying Chen 使用他们的方法独立形式化了不限制映射值的版本的否证。",
+      "motivation": "对子集计数可得覆盖所有底集元素所需大小的对数下界。Erdős 和 Hajnal 询问，每个子集都必须映到自身之外时，超过这一下界的额外大小是否必然无界增长。",
+      "statement": "对每个正整数 $n$，取一个含 $n$ 个元素的集合 $X$。集合映射 $f$ 给每个真子集 $A\\subsetneq X$ 指定一个点 $f(A)\\in X\\setminus A$。令 $H(n)$ 为满足下述条件的最小非负整数 $h$。存在同一个这样的映射 $f$，使每个满足 $|Y|\\ge h$ 的 $Y\\subseteq X$ 都有\n\n$$\\{f(A):A\\subseteq Y,\\ A\\subsetneq X\\}=X$$\n\nErdős 和 Hajnal 猜想\n\n$$\\lim_{n\\to\\infty}\\bigl(H(n)-\\log_2 n\\bigr)=+\\infty$$\n\n这个极限断言是否成立？",
+      "title": "Erdős–Hajnal 集合映射阈值与二进制对数之差的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-195542-2CE6-ErdosHajnalSetMappingLogarithmicGapDiverges",
+  "review_scope": {
+    "boundary_cases": "An input may equal the covering set if that set is proper in the ground set. The covering set may be the whole ground set, and all its witnesses are proper in the ground set. The singleton admits threshold zero, and the value assigned to the empty ground-set size has no effect on the limit.",
+    "correspondence": {
+      "conclusion": "The real gap between the threshold and the base-two logarithm eventually exceeds every real bound as the natural size grows.",
+      "correspondence": "Transport along a bijection preserves containment, properness, cardinality, and the covering property. The universal color quantifier gives image equality because the codomain already lies in the ground set.",
+      "definitions": "Finite subsets of the n points are represented by finsets on Fin n. The natural infimum is taken over the sizes for which one outside-input map provides the required coverage.",
+      "hypotheses": "The ground set has positive finite cardinality. Each proper input maps to an element it excludes, and each subset meeting the size threshold must yield every ground-set element as a value.",
+      "reviewer": "site-review-vwIzkP6j820hFsuDodFbSYg_diYtvS15N7GvYn6oqd0",
+      "scope": "The frozen target is the divergence conjecture from page 346. The strict excess of one on page 348 and the dyadic lower bound in Gyárfás's Problem 7 are separate assertions. The finite independence parameter on page 345, the related infinite free-set question, and the task of determining the threshold are separate mathematical objectives. The later original-convention disproof is attributed to Howe, Huffman, Kohlmeyer, and Kruer.",
+      "source_statement": "Printed page 345 of Erdős and Hajnal's 1968 paper defines the outside-input mapping and its covering threshold. The opening sentence of page 346 proposes the divergence, and the English summary on page 348 repeats it."
+    },
+    "dependencies": "The correspondence uses the finsets, natural-number infimum, real logarithm, and filters supplied by Mathlib. The disproof citation uses Theorem 1.1 and Lemma 2.1 of the fixed Howe, Huffman, Kohlmeyer, and Kruer manuscript.",
+    "domains": "The size and candidate thresholds are natural numbers, the ground-set points are in Fin n, and the threshold is cast to the reals before taking the difference.",
+    "nonvacuity": "The sole point is the image of the empty subset when the ground set has one element. For every larger size, a cyclic permutation on singleton inputs and outside values on the remaining proper inputs make the whole ground set cover all points, so the threshold set contains the ground-set size.",
+    "preparer": "site-publication-8edaaf2ae4035bd5d0206e2ba3870af61dbd53d4",
+    "reviewer": "site-review-vwIzkP6j820hFsuDodFbSYg_diYtvS15N7GvYn6oqd0",
+    "source_sha256": "62c17e65f6f3e433cac44a028c9a6fc9a1b9b5d52e3e949686e318d1e8bf2d1d",
+    "target_digest": "fadb2d7d1c1a0208e4b9aa982ad3a73d5a07b7a0e4bc1f10249577bd9ec29ec8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Hajnal"
+    ],
+    "locator": "On a combinatorial problem (1968), printed p. 345, threshold definition, and p. 346, first sentence. The English summary is on p. 348. / 《一个组合问题》（1968 年），第 345 页阈值定义、第 346 页首句及第 348 页英文摘要。",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and András Hajnal posed the conjecture and proved logarithmic bounds. Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer disproved the conjecture and formalized the disproof for both conventions. Ying Chen independently formalized a disproof of the unrestricted version. / Paul Erdős 和 András Hajnal 提出猜想并证明对数尺度的界。Will Howe、Grant Huffman、Jensen Kohlmeyer 与 Liam Kruer 否证猜想，并形式化了两种约定下的否证。Ying Chen 独立形式化了不限制映射值的版本的否证。",
+    "revision": "8edaaf2ae4035bd5d0206e2ba3870af61dbd53d4",
+    "sha256": "62c17e65f6f3e433cac44a028c9a6fc9a1b9b5d52e3e949686e318d1e8bf2d1d"
+  },
+  "source_digest": "62c17e65f6f3e433cac44a028c9a6fc9a1b9b5d52e3e949686e318d1e8bf2d1d",
+  "sources": {
+    "README.md": {
+      "sha256": "62c17e65f6f3e433cac44a028c9a6fc9a1b9b5d52e3e949686e318d1e8bf2d1d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet properCovers : ℕ → ℕ → Prop := fun n h =>\n  ∃ f : Finset (Fin n) → Fin n,\n    (∀ A : Finset (Fin n), A ≠ Finset.univ → f A ∉ A) ∧\n      ∀ Y : Finset (Fin n), h ≤ Y.card → ∀ c : Fin n,\n        ∃ A : Finset (Fin n), A ⊆ Y ∧ A ≠ Finset.univ ∧ f A = c\nlet properThreshold : ℕ → ℕ := fun n =>\n  if 0 < n then sInf {h : ℕ | properCovers n h} else 0\nFilter.Tendsto\n  (fun n : ℕ => (properThreshold n : ℝ) - Real.logb 2 (n : ℝ))\n  Filter.atTop Filter.atTop\n\n)\n",
+    "state": "preparing",
+    "target_digest": "fadb2d7d1c1a0208e4b9aa982ad3a73d5a07b7a0e4bc1f10249577bd9ec29ec8"
+  },
+  "target_id": "proposition"
+}
